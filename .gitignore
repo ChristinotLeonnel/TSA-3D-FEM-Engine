@@ -1,5 +1,6 @@
 # Constructions
 build/
+build-*/
 postprocessor/build/
 .vs/
 *.user
