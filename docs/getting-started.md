@@ -11,7 +11,7 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DFEM3D_EIGEN_DIR=<dossi
 cmake --build build
 ```
 
-Sans `FEM3D_EIGEN_DIR`, Eigen est cherché dans `../TSA/thirdparty/eigen-3.4.1/include/eigen3`.
+Sans `FEM3D_EIGEN_DIR`, Eigen est cherché dans `../Tsaraloha-Structural-Analysis\thirdparty/eigen-3.4.1/include/eigen3`.
 
 ## 2. Vérifier l'installation
 

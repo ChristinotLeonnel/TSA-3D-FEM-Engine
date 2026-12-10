@@ -6,7 +6,7 @@ procédure : [CONTRIBUTING.md](https://github.com/ChristinotLeonnel/TSA-3D-FEM-E
 ## 1. Construire et tester
 
 Prérequis : CMake ≥ 3.21, compilateur C++20 (MSVC 2022 ou plus récent, GCC, Clang), Eigen 3.4 (pris dans
-`../TSA/thirdparty/eigen-3.4.1/include/eigen3`, sinon `-DFEM3D_EIGEN_DIR=<dossier contenant Eigen/>`).
+`../Tsaraloha-Structural-Analysis\thirdparty/eigen-3.4.1/include/eigen3`, sinon `-DFEM3D_EIGEN_DIR=<dossier contenant Eigen/>`).
 
 ```bat
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

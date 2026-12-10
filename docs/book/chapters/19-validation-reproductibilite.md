@@ -103,7 +103,7 @@ Le générateur de benchmarks :
 
 Les scripts, les sorties et les CSV sont **versionnés** : on peut relire chaque comparaison sans relancer OpenSees.
 Les références sont toujours régénérées par OpenSees, jamais retouchées à la main (règle 7 de `AGENTS.md`). Version
-de référence : OpenSees 3.8.0 (`TSA/thirdparty/OpenSees`).
+de référence : OpenSees 3.8.0 (`Tsaraloha-Structural-Analysis\thirdparty/OpenSees`).
 
 **Exécution constatée.** Le 19/10/2026, `build\fem3d_tests.exe` (exécutable compilé le même jour depuis des sources
 identiques à la révision `75700d2`) affiche « RESULTATS : 41 / 41 tests reussis ».
