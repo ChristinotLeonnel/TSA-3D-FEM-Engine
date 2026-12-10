@@ -5,11 +5,32 @@ project(Fem3D VERSION 0.3.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(FEM3D_EIGEN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../TSA/thirdparty/eigen-3.4.1/include/eigen3" CACHE PATH "Dossier contenant Eigen/")
-if(NOT EXISTS "${FEM3D_EIGEN_DIR}/Eigen/Core")
-    message(FATAL_ERROR "Eigen introuvable : définir FEM3D_EIGEN_DIR (dossier qui contient Eigen/Core)")
+include(FetchContent)
+
+set(FEM3D_EIGEN_DIR "" CACHE PATH "Optionnel : dossier contenant Eigen/ (si vide, Eigen est téléchargé)")
+if(FEM3D_EIGEN_DIR)
+    if(NOT EXISTS "${FEM3D_EIGEN_DIR}/Eigen/Core")
+        message(FATAL_ERROR "Eigen introuvable dans '${FEM3D_EIGEN_DIR}' : le dossier doit contenir Eigen/Core")
+    endif()
+
+    add_library(fem3d_eigen INTERFACE)
+    target_include_directories(fem3d_eigen SYSTEM INTERFACE "${FEM3D_EIGEN_DIR}")
+    add_library(Eigen3::Eigen ALIAS fem3d_eigen)
+else()
+    FetchContent_Declare(
+        eigen
+        GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
+        GIT_TAG 3.4.1
+        GIT_SHALLOW TRUE
+    )
+    set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+    set(EIGEN_BUILD_TESTING OFF CACHE BOOL "" FORCE)
+    set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
+    set(EIGEN_BUILD_PKGCONFIG OFF CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(eigen)
 endif()
-set(FEM3D_OPENSEES_EXE "${CMAKE_CURRENT_SOURCE_DIR}/../TSA/thirdparty/OpenSees/bin/OpenSees.exe" CACHE FILEPATH "OpenSees pour les benchmarks")
+
+set(FEM3D_OPENSEES_EXE "${CMAKE_CURRENT_SOURCE_DIR}/../Tsaraloha-Structural-Analysis/thirdparty/OpenSees/bin/OpenSees.exe" CACHE FILEPATH "OpenSees pour les benchmarks")
 
 if(MSVC)
     add_compile_options(/W4 /permissive- /utf-8 /EHsc)
@@ -31,7 +52,7 @@ add_library(fem3d STATIC
     src/Analysis/LinearStaticAnalysis.cpp
 )
 target_include_directories(fem3d PUBLIC include)
-target_include_directories(fem3d SYSTEM PUBLIC "${FEM3D_EIGEN_DIR}")
+target_link_libraries(fem3d PUBLIC Eigen3::Eigen)
 
 # Intégré comme sous-projet (TSA : add_subdirectory), seule la bibliothèque est compilée.
 option(FEM3D_BUILD_TESTS "Compiler l'exemple, les tests et les benchmarks OpenSees" ${PROJECT_IS_TOP_LEVEL})
