@@ -1,6 +1,6 @@
 # Validation du moteur Fem3D contre OpenSees
 
-**État au 29/10/2026** : 22 cas × 2 formulations ont été comparés à **OpenSees 3.8.0** (`Tsaraloha-Structural-Analysis\thirdparty/OpenSees`,
+**État au 29/10/2026** : 22 cas × 2 formulations ont été comparés à **OpenSees 3.8.0** (`Tsaraloha-Structural-Analysis/thirdparty/OpenSees`,
 build conda-forge depuis le 2026-10-28), et la comparaison a bien été exécutée. Les cas 12 à 17 portent sur les
 rotules, les cas 18 à 20 sur les appuis élastiques (ressorts), le cas 21 sur les forces ponctuelles sur barre
 (`-beamPoint`), le cas 22 sur les charges uniformes partielles (`-beamUniform … aOverL bOverL`).

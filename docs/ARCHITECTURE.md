@@ -54,7 +54,7 @@ fautif : élément, nœud, DDL.
 
 ## Choix techniques
 
-- Eigen est déjà livré avec TSA (`Tsaraloha-Structural-Analysis\thirdparty/eigen-3.4.1`). On utilise des matrices fixes 12×12 pour les éléments
+- Eigen 3.4.1 est téléchargé à la configuration (FetchContent) ou pris via `FEM3D_EIGEN_DIR` (TSA le livre dans `Tsaraloha-Structural-Analysis/thirdparty/eigen-3.4.1`). On utilise des matrices fixes 12×12 pour les éléments
   et des matrices creuses pour le système global.
 - Les efforts et la déformée sont représentés par des **polynômes exacts**, plutôt que par un échantillonnage :
   les stations ne sont qu'un choix d'affichage.

@@ -117,7 +117,7 @@ build\fem3d_opensees_benchmarks.exe [chemin\OpenSees.exe] [dossier de sortie]
 ```
 
 La première commande a donné 41/41 le 19/10/2026. La seconde exige OpenSees 3.8.0 (par défaut
-`../Tsaraloha-Structural-Analysis\thirdparty/OpenSees/bin/OpenSees.exe`) ; elle régénère les scripts Tcl, exécute OpenSees et écrit les CSV de
+`../Tsaraloha-Structural-Analysis/thirdparty/OpenSees/bin/OpenSees.exe`) ; elle régénère les scripts Tcl, exécute OpenSees et écrit les CSV de
 comparaison et la synthèse. Tests d'invariance et de cohérence à relire :
 
 - [`Integration_SpatialFrame_EquilibriumAndMeshInvariance`](https://github.com/ChristinotLeonnel/TSA-3D-FEM-Engine/blob/75700d2bfd33c29b2fadc795fd3051f25399ad19/tests/integration/test_frames.cpp#L77-L92) : 1 ou 4 éléments par barre, mêmes déplacements nodaux ;
