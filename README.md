@@ -23,8 +23,8 @@ analytiques et unitaires, audit indépendant des formulations ([docs/AUDIT.md](d
 
 ## Compiler
 
-Il faut CMake ≥ 3.21 et un compilateur C++20. Eigen est pris par défaut dans `../Tsaraloha-Structural-Analysis\thirdparty/eigen-3.4.1` (sinon,
-définir `FEM3D_EIGEN_DIR`).
+Il faut CMake ≥ 3.21 et un compilateur C++20. Eigen 3.4.1 est téléchargé automatiquement à la configuration (FetchContent)
+si `FEM3D_EIGEN_DIR` est vide ; sinon il est pris dans ce dossier (par exemple `../Tsaraloha-Structural-Analysis/thirdparty/eigen-3.4.1/include/eigen3`).
 
 ```bat
 call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat"
@@ -48,7 +48,7 @@ ctest --test-dir build           :: mêmes tests, puis comparaison OpenSees
 build\fem3d_opensees_benchmarks.exe [chemin\OpenSees.exe] [dossier de sortie]
 ```
 
-Par défaut, le programme utilise `../Tsaraloha-Structural-Analysis\thirdparty/OpenSees/bin/OpenSees.exe` et écrit dans `benchmarks/OpenSees`.
+Par défaut, le programme utilise `../Tsaraloha-Structural-Analysis/thirdparty/OpenSees/bin/OpenSees.exe` et écrit dans `benchmarks/OpenSees`.
 Voir [benchmarks/OpenSees/README.md](benchmarks/OpenSees/README.md) et
 [docs/validation/VALIDATION_OPENSEES.md](docs/validation/VALIDATION_OPENSEES.md).
 

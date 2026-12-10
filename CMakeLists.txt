@@ -28,6 +28,10 @@ else()
     set(EIGEN_BUILD_DOC OFF CACHE BOOL "" FORCE)
     set(EIGEN_BUILD_PKGCONFIG OFF CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(eigen)
+    # En-têtes d'Eigen déclarés « système » : ses propres avertissements (C5054…) ne se mêlent pas à ceux du moteur. Le mot-clé
+    # SYSTEM de FetchContent_Declare n'existe qu'à partir de CMake 3.25 (minimum ici : 3.21), d'où la propriété posée à la main.
+    get_target_property(_fem3d_eigen_inc eigen INTERFACE_INCLUDE_DIRECTORIES)
+    set_property(TARGET eigen APPEND PROPERTY INTERFACE_SYSTEM_INCLUDE_DIRECTORIES ${_fem3d_eigen_inc})
 endif()
 
 set(FEM3D_OPENSEES_EXE "${CMAKE_CURRENT_SOURCE_DIR}/../Tsaraloha-Structural-Analysis/thirdparty/OpenSees/bin/OpenSees.exe" CACHE FILEPATH "OpenSees pour les benchmarks")
