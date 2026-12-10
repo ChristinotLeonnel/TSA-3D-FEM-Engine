@@ -49,10 +49,21 @@ add_library(fem3d STATIC
     src/Solver/LinearSystemSolver.cpp
     src/Results/BeamResponse.cpp
     src/Results/ResultsJsonWriter.cpp
+    src/IO/JsonValue.cpp
+    src/IO/ModelJsonReader.cpp
     src/Analysis/LinearStaticAnalysis.cpp
 )
 target_include_directories(fem3d PUBLIC include)
 target_link_libraries(fem3d PUBLIC Eigen3::Eigen)
+
+# Exécutable autonome (docs/CLI.md) : interface d'un logiciel appelant, par fichiers « tsa-fem3d-model/1 » et
+# « tsa-fem3d-results/1 ». TSA le lance dans un processus séparé : il ne compile ni ne lie le moteur (ADR-080 de TSA).
+option(FEM3D_BUILD_CLI "Compiler l'exécutable fem3d-cli" ON)
+if(FEM3D_BUILD_CLI)
+    add_executable(fem3d-cli apps/fem3d_cli.cpp)
+    target_link_libraries(fem3d-cli PRIVATE fem3d)
+    install(TARGETS fem3d-cli RUNTIME DESTINATION bin)
+endif()
 
 # Intégré comme sous-projet (TSA : add_subdirectory), seule la bibliothèque est compilée.
 option(FEM3D_BUILD_TESTS "Compiler l'exemple, les tests et les benchmarks OpenSees" ${PROJECT_IS_TOP_LEVEL})
@@ -74,6 +85,7 @@ add_executable(fem3d_tests
     tests/analytical/test_audit_gaps.cpp
     tests/analytical/test_member_loads.cpp
     tests/integration/test_frames.cpp
+    tests/integration/test_model_json.cpp
 )
 target_include_directories(fem3d_tests PRIVATE tests)
 target_link_libraries(fem3d_tests PRIVATE fem3d)
